@@ -5,7 +5,7 @@ IS 4487 Business Analytics team project. Which tracks ranked 51–200 on Spotify
 Group Members: Flynn McConneloug, Jake Haskins, Victor Vazquez, Yewon Jeon
 
 - **Final notebook:** [spotify-chart-analysis.ipynb](spotify-chart-analysis.ipynb)
-- **Presentation video:** link pending. It will also appear at the top of the notebook.
+- **Presentation video:** [Watch the team presentation on YouTube](https://youtu.be/XVfe1PtL-jM)
 
 `Spotify_Analysis.ipynb` was the team’s first Colab setup file. The full analysis is in `spotify-chart-analysis.ipynb`.
 
