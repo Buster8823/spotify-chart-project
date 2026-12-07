@@ -1,25 +1,34 @@
 # Spotify Chart Project
 
-IS 4487 Business Analytics team project. Can we predict which tracks ranked 51–200 on Spotify’s Global Weekly chart will reach the Top 50 in the next four weeks? A weekly shortlist could help music editors decide which tracks to review for broader playlist placement.
+IS 4487 Business Analytics team project. Which tracks ranked 51–200 on Spotify’s Global Weekly chart will reach the Top 50 within the next four weeks? A weekly shortlist could help Spotify’s music editors decide which five tracks to review for broader playlist placement.
 
-Group Members: Flynn Mcconneloug, Jake Haskins, Victor Vazquez, Yewon Jeon
+Group Members: Flynn McConneloug, Jake Haskins, Victor Vazquez, Yewon Jeon
+
+- **Final notebook:** [spotify-chart-analysis.ipynb](spotify-chart-analysis.ipynb)
+- **Presentation video:** link pending. It will also appear at the top of the notebook.
+
+`Spotify_Analysis.ipynb` was the team’s first Colab setup file. The full analysis is in `spotify-chart-analysis.ipynb`.
 
 ## Data
 
-Start with one row per track per chart week. Keep the week ending date, track ID, title, artist, rank, chart streams and weeks on chart. Remove duplicates by track ID and week. Use earlier charts to calculate rank and stream changes. Use the following four charts to label whether each track reached the Top 50.
-
-- [Spotify Global Weekly chart](https://charts.spotify.com/charts/view/regional-global-weekly/latest)
-- [Historical CSV covering 105 chart weeks](https://raw.githubusercontent.com/evadatadev/musiktrends-spotify/main/data/processed/hist_data_24-25.csv)
+- 107 weekly [Spotify Global Weekly chart](https://charts.spotify.com/charts/view/regional-global-weekly/latest) exports from January 4, 2024 to January 15, 2026 (21,399 rows), downloaded from a [pinned public archive](https://github.com/evadatadev/musiktrends-spotify/tree/63d0741445ed9b8f725ab5760ee5273f1140d30a/data/raw).
+- Each candidate row is one track in one week at ranks 51–200, giving 15,000 rows. The outcome is whether that track reaches the Top 50 within the next four weeks.
 - [Spotify’s explanation of chart stream counts](https://support.spotify.com/us/artists/article/understanding-spotify-charts/)
 
-## Analysis plan
+## Results
 
-1. Check that each week is complete and keep only features available at prediction time.
-2. Compare logistic regression and random forest to a baseline that picks the five tracks closest to rank 50. Hold out newer weeks for testing and allow four weeks of follow-up for each example.
-3. Report how many of each method’s five weekly picks actually reached the Top 50. Use the results to decide whether to recommend a trial with the editorial team.
+Each method picked five tracks per week for 23 held-out test weeks, July 3 to December 18, 2025.
+
+| Method | Correct picks | Precision at five |
+|---|---:|---:|
+| Current rank (ranks 51–55) | 55 of 115 | 47.8% |
+| Logistic regression | 55 of 115 | 47.8% |
+| Random forest | 59 of 115 | 51.3% |
+
+Recommendation: keep current rank for routine use and run the random forest beside it for 12 newer weeks before changing the process.
 
 ## Deliverables
 
 - Project proposal
-- Documented Python notebook with two or three models
+- Documented Python notebook comparing two models with a rank baseline
 - Link to an 8–10 minute team presentation video
